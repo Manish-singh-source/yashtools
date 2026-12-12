@@ -304,6 +304,10 @@
                                                         href="{{ asset('/uploads/products/pdf/' . $selectedProduct->product_pdf) }}">PDF</a>
                                                 </li>
                                             @endisset
+                                            <li>
+                                                <i class="fab fa-whatsapp"></i>
+                                                <a href="#" id="whatsapp-enquiry">WhatsApp Enquiry</a>
+                                            </li>
 
                                         </ul>
                                     </div>
@@ -773,6 +777,24 @@
                     }
                 });
             });
+        });
+    </script>
+
+    {{-- WhatsApp enquiry is available to guests as well as logged-in users. --}}
+    <script>
+        $(document).on('click', '#whatsapp-enquiry', function(e) {
+            e.preventDefault();
+
+            var whatsappNumber = "919326178710";
+            var productName = $(".product-title").text().trim() || "Product Name Not Found";
+            var productUrl = window.location.href;
+            var message =
+                `Hello, I want to inquire about:\n\n📌 *Product:* ${productName}\n🔗 *Link:* ${productUrl}\n\nPlease provide more details.`;
+
+            window.open(
+                "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message),
+                "_blank"
+            );
         });
     </script>
 @endsection
